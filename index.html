@@ -22,32 +22,90 @@
             <p class="intro">添加任务、标记完成、删除已完成项目。采用语义化 HTML 和可访问设计。</p>
         </header>
 
-        <section class="task-panel" aria-labelledby="task-panel-title">
-            <div class="task-panel__form-wrapper">
-                <h2 id="task-panel-title">管理你的任务</h2>
-                <form id="task-form" class="task-form" aria-describedby="task-form-help task-form-error">
-                    <label for="new-task" class="task-form__label">新任务</label>
-                    <div class="task-form__controls">
-                        <input type="text" id="new-task" name="new-task" class="task-form__input"
-                            placeholder="例如：完成设计评审" aria-required="true" required />
-                        <button type="submit" class="button button--primary">添加任务</button>
+        <section class=”task-panel” aria-labelledby=”task-panel-title”>
+            <div class=”task-panel__form-wrapper”>
+                <h2 id=”task-panel-title”>管理你的任务</h2>
+                <form id=”task-form” class=”task-form” aria-describedby=”task-form-help task-form-error”>
+                    <label for=”new-task” class=”task-form__label”>新任务</label>
+                    <div class=”task-form__controls”>
+                        <input type=”text” id=”new-task” name=”new-task” class=”task-form__input”
+                            placeholder=”例如：完成设计评审” aria-required=”true” required />
+                        <select id=”task-priority” class=”task-form__select” aria-label=”任务优先级”>
+                            <option value=”low”>低优先级</option>
+                            <option value=”medium” selected>中优先级</option>
+                            <option value=”high”>高优先级</option>
+                        </select>
+                        <input type=”date” id=”task-duedate” class=”task-form__input” aria-label=”截止日期” />
+                        <input type=”text” id=”task-category” class=”task-form__input”
+                            placeholder=”分类（可选）” aria-label=”任务分类” />
+                        <button type=”submit” class=”button button--primary”>添加任务</button>
                     </div>
-                    <p id="task-form-help" class="task-form__help">输入任务名称后点击“添加任务”。不能添加空任务。</p>
-                    <p id="task-form-error" class="task-form__error" aria-live="assertive"></p>
+                    <p id=”task-form-help” class=”task-form__help”>输入任务名称后点击”添加任务”。不能添加空任务。</p>
+                    <p id=”task-form-error” class=”task-form__error” aria-live=”assertive”></p>
                 </form>
             </div>
 
             <div class="task-panel__list-wrapper" aria-live="polite">
-                <div class="task-summary">
-                    <p class="task-summary__text"><strong id="task-count">0</strong> 个任务，已完成 <strong
-                            id="completed-count">0</strong> 个</p>
+                <div class="task-controls">
+                    <div class="task-search">
+                        <input type="text" id="task-search" class="task-search__input"
+                            placeholder="搜索任务..." aria-label="搜索任务" />
+                    </div>
+                    <div class="task-sort">
+                        <label for="task-sort-select" class="task-sort__label">排序：</label>
+                        <select id="task-sort-select" class="task-form__select">
+                            <option value="created">创建时间</option>
+                            <option value="duedate">截止日期</option>
+                            <option value="priority">优先级</option>
+                        </select>
+                    </div>
                 </div>
+
+                <div class="task-summary">
+                    <div>
+                        <p class="task-summary__text"><strong id="task-count">0</strong> 个任务，已完成 <strong
+                                id="completed-count">0</strong> 个</p>
+                    </div>
+                    <div class="task-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">高优先级:</span>
+                            <span id="high-priority-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">逾期:</span>
+                            <span id="overdue-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-chart">
+                    <div class="chart-title">完成进度</div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <span>已完成: <strong id="chart-completed">0</strong></span>
+                        <span>待完成: <strong id="chart-pending">0</strong></span>
+                    </div>
+                </div>
+
                 <div class="task-filter" role="group" aria-label="任务筛选">
                     <button type="button" class="button task-filter__button task-filter__button--active"
                         data-filter="all">全部</button>
                     <button type="button" class="button task-filter__button" data-filter="completed">已完成</button>
                     <button type="button" class="button task-filter__button" data-filter="pending">待完成</button>
+                    <button type="button" class="button task-filter__button" data-filter="overdue">逾期</button>
                 </div>
+
+                <div class="task-batch-actions">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="select-all" class="batch-checkbox" aria-label="全选" />
+                        全选
+                    </label>
+                    <button id="batch-delete" class="button button--danger" disabled>删除选中</button>
+                    <button id="batch-complete" class="button button--secondary" disabled>标记完成</button>
+                </div>
+
                 <ul id="task-list" class="task-list" aria-label="任务列表">
                     <li class="task-list__empty">暂无任务，请先添加。</li>
                 </ul>
