@@ -116,6 +116,9 @@ function updateFilterButtons() {
         const isActive = button.dataset.filter === state.filter;
         button.classList.toggle('task-filter__button--active', isActive);
         button.setAttribute('aria-pressed', isActive.toString());
+        button.setAttribute('aria-label', isActive ? `当前筛选条件：${button.textContent}` : `切换到筛选条件：${button.textContent}`);  
+        button.disabled = isActive;
+        button.setAttribute('tabindex', isActive ? '-1' : '0');
     });
 }
 
