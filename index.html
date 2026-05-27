@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>任务管理器</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div class="app-header__top">
+                <div>
+                    <p class="eyebrow">任务管理器</p>
+                    <h1>用简单待办列表保持工作井然有序</h1>
+                </div>
+                <button type="button" id="dark-mode-toggle" class="button button--secondary"
+                    aria-pressed="false">深色模式</button>
+            </div>
+            <p class="intro">添加任务、标记完成、删除已完成项目。采用语义化 HTML 和可访问设计。</p>
+        </header>
+
+        <section class="task-panel" aria-labelledby="task-panel-title">
+            <div class="task-panel__form-wrapper">
+                <h2 id="task-panel-title">管理你的任务</h2>
+                <form id="task-form" class="task-form" aria-describedby="task-form-help task-form-error">
+                    <label for="new-task" class="task-form__label">新任务</label>
+                    <div class="task-form__controls">
+                        <input type="text" id="new-task" name="new-task" class="task-form__input"
+                            placeholder="例如：完成设计评审" aria-required="true" required />
+                        <button type="submit" class="button button--primary">添加任务</button>
+                    </div>
+                    <p id="task-form-help" class="task-form__help">输入任务名称后点击“添加任务”。不能添加空任务。</p>
+                    <p id="task-form-error" class="task-form__error" aria-live="assertive"></p>
+                </form>
+            </div>
+
+            <div class="task-panel__list-wrapper" aria-live="polite">
+                <div class="task-summary">
+                    <p class="task-summary__text"><strong id="task-count">0</strong> 个任务，已完成 <strong
+                            id="completed-count">0</strong> 个</p>
+                </div>
+                <div class="task-filter" role="group" aria-label="任务筛选">
+                    <button type="button" class="button task-filter__button task-filter__button--active"
+                        data-filter="all">全部</button>
+                    <button type="button" class="button task-filter__button" data-filter="completed">已完成</button>
+                    <button type="button" class="button task-filter__button" data-filter="pending">待完成</button>
+                </div>
+                <ul id="task-list" class="task-list" aria-label="任务列表">
+                    <li class="task-list__empty">暂无任务，请先添加。</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
